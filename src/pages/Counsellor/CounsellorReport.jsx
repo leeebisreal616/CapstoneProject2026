@@ -294,7 +294,7 @@ export default function AdminReport() {
           </h1>
 
           <p className="text-[12.5px] text-gray-500 mt-0.5">
-            Generated {formatDate(new Date())} — Active appointments only
+            Generated {formatDate(new Date())} — Summary cards show active appointments only
           </p>
         </div>
 
@@ -560,7 +560,7 @@ export default function AdminReport() {
                 </p>
 
                 <p className="text-[11px] text-gray-400 mt-1">
-                  All non-archived appointments in period
+                  All appointments in period, including archived
                 </p>
               </div>
 
@@ -569,7 +569,7 @@ export default function AdminReport() {
             {/* UNDATED RECORD NOTICE */}
             {undatedTotal > 0 && (
               <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                {undatedTotal} active appointment record(s) have no assigned appointment date and are excluded from the selected reporting period.
+                {undatedTotal} appointment record(s), including active and archived, have no assigned appointment date and are excluded from the selected reporting period.
               </div>
             )}
 
@@ -628,7 +628,7 @@ export default function AdminReport() {
           {byMonth.map((x, i) => (
             <Bar
               key={i}
-              label={x.month}
+              label={x.month || 'Undated'}
               value={+x.count}
               max={maxMonth}
               color="#085041"
@@ -759,7 +759,7 @@ export default function AdminReport() {
       </div>
 
       <p className="text-[11px] text-gray-400 text-center">
-        Total — Active only, excluding Archived — Use Print Report for the monthly report.
+        Summary cards show active appointments only. Service Utilization includes active and archived records. Use Print Report for the monthly report.
       </p>
 
     </div>
